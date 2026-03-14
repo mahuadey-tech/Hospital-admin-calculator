@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrative Cost Impact Calculator — Non-Profit Acute Care</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;700&family=Fraunces:ital,wght@0,700;1,300&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-dark:  #1a2e4a;
+    --blue-mid:   #2563eb;
+    --blue-light: #93c5fd;
+    --red:        #e05252;
+    --green:      #10b981;
+    --orange:     #f59e0b;
+    --purple:     #8b5cf6;
+    --grey:       #64748b;
+    --grey-light: #f0f4f8;
+    --white:      #ffffff;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: linear-gradient(145deg, #f0f5ff 0%, #fafcff 50%, #f5f0ff 100%);
+    min-height: 100vh;
+    padding: 32px 20px 48px;
+    color: var(--blue-dark);
+  }
+
+  .wrap { max-width: 940px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .badge {
+    display: inline-block;
+    background: var(--blue-dark); color: var(--blue-light);
+    font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 99px; margin-bottom: 16px;
+  }
+  .main-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 700; line-height: 1.15; color: var(--blue-dark);
+    margin-bottom: 10px;
+  }
+  .main-title em { font-style: italic; font-weight: 300; color: var(--blue-mid); }
+  .subtitle { color: var(--grey); font-size: 14px; line-height: 1.65; max-width: 540px; margin: 0 auto 36px; }
+
+  .header { text-align: center; margin-bottom: 40px; }
+
+  /* ── Citation box ── */
+  .citation-box {
+    background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 28px; font-size: 12px; color: #78350f; line-height: 1.6;
+  }
+  .citation-box strong { color: #92400e; }
+
+  /* ── Grid ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
+  @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white); border-radius: 20px; padding: 24px 26px;
+    box-shadow: 0 4px 24px rgba(26,46,74,.08), 0 1px 4px rgba(26,46,74,.04);
+    border: 1px solid #e8edf5;
+  }
+  .card-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* ── Sliders ── */
+  .slider-group { margin-bottom: 26px; }
+  .slider-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+  .slider-name { font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--blue-dark); }
+  .slider-sub  { font-size: 10px; color: #a0aec0; margin-top: 2px; }
+  .slider-val  { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700; }
+  .track-wrap  { position: relative; height: 32px; display: flex; align-items: center; }
+  .track-bg    { position: absolute; left: 0; right: 0; height: 6px; background: #e8edf5; border-radius: 99px; overflow: hidden; }
+  .track-fill  { height: 100%; border-radius: 99px; transition: width .12s; }
+  input[type=range] {
+    position: absolute; left: 0; right: 0; width: 100%;
+    -webkit-appearance: none; appearance: none;
+    background: transparent; cursor: pointer; height: 32px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--white); box-shadow: 0 2px 8px rgba(37,99,235,.25);
+    border-width: 2.5px; border-style: solid; cursor: pointer;
+    transition: transform .15s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  input[type=range]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--white); box-shadow: 0 2px 8px rgba(37,99,235,.25);
+    border-width: 2.5px; border-style: solid; cursor: pointer;
+  }
+  .track-bounds { display: flex; justify-content: space-between; margin-top: 2px; }
+  .track-bounds span { font-size: 9.5px; color: #b0bdd0; }
+
+  /* ── Metric tiles ── */
+  .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .metric-tile {
+    border-radius: 14px; padding: 16px 18px;
+    border: 1.5px solid #e4eaf4;
+    background: #f7f9fc;
+  }
+  .metric-tile.accent-red    { background: #fff0f0; border-color: #e0525244; }
+  .metric-tile.accent-green  { background: #f0fdf6; border-color: #10b98144; }
+  .metric-tile .tile-label   { font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #8a9ab5; }
+  .metric-tile .tile-val     { font-family: 'DM Mono', monospace; font-size: 24px; font-weight: 700; margin: 6px 0 4px; line-height: 1; }
+  .metric-tile .tile-sub     { font-size: 10px; color: #8a9ab5; }
+
+  /* ── Banner ── */
+  .banner {
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+    border-radius: 18px; padding: 24px;
+    box-shadow: 0 8px 32px rgba(37,99,235,.28);
+    color: var(--white); text-align: center; margin-top: 22px;
+  }
+  .banner-label { font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
+  .banner-val   { font-family: 'DM Mono', monospace; font-size: 42px; font-weight: 700; letter-spacing: -.02em; }
+  .banner-sub   { font-size: 11px; opacity: .6; margin-top: 8px; }
+
+  /* ── Tabs ── */
+  .tabs { display: flex; gap: 4px; background: var(--white); border-radius: 99px; padding: 5px; width: fit-content; margin-bottom: 22px; box-shadow: 0 2px 12px rgba(26,46,74,.07); border: 1px solid #e8edf5; }
+  .tab-btn {
+    padding: 8px 20px; border-radius: 99px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase; transition: all .2s;
+    background: transparent; color: #8a9ab5;
+  }
+  .tab-btn.active { background: var(--blue-dark); color: var(--white); box-shadow: 0 2px 8px rgba(26,46,74,.18); }
+  .tab-btn:not(.active):hover { background: #f0f4ff; color: var(--blue-dark); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── Savings breakdown ── */
+  .saving-box {
+    border-radius: 14px; padding: 16px 18px; border-left: 3px solid transparent;
+    margin-top: 14px;
+  }
+  .saving-box.red   { background: #fef2f2; border-color: var(--red); }
+  .saving-box.green { background: #f0fdf4; border-color: var(--green); }
+  .saving-row { display: flex; justify-content: space-between; align-items: center; }
+  .saving-row + .saving-row { border-top: 1px solid #f0f4f8; margin-top: 10px; padding-top: 10px; }
+  .saving-label { font-size: 12px; font-weight: 600; }
+  .saving-sub   { font-size: 10px; color: #8a9ab5; margin-top: 2px; }
+  .saving-amt   { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700; }
+
+  /* ── FTE arrow ── */
+  .fte-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .fte-num { text-align: center; }
+  .fte-big { font-family: 'Fraunces', serif; font-size: 42px; font-weight: 700; line-height: 1; }
+  .fte-label { font-size: 11px; color: #8a9ab5; margin-top: 4px; }
+  .arrow-sep { font-size: 28px; color: #e8edf5; }
+
+  /* ── Bar row ── */
+  .bar-row { margin-bottom: 12px; }
+  .bar-meta { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .bar-meta .name  { font-size: 12px; color: var(--grey); }
+  .bar-meta .name.hi { font-weight: 700; color: var(--blue-dark); }
+  .bar-meta .pct   { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 700; }
+  .bar-track { background: #e8edf5; border-radius: 99px; overflow: hidden; }
+  .bar-fill  { height: 100%; border-radius: 99px; transition: width .9s cubic-bezier(.22,1,.36,1); }
+
+  /* ── Comparison badges ── */
+  .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+  .badge-tile { background: #f7f9fc; border-radius: 14px; padding: 14px 10px; text-align: center; border: 1px solid #e4eaf4; }
+  .badge-tile .b-label { font-size: 9px; color: #8a9ab5; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .badge-tile .b-val   { font-family: 'DM Mono', monospace; font-size: 22px; font-weight: 700; }
+  .badge-tile .b-sub   { font-size: 9.5px; color: #8a9ab5; margin-top: 4px; }
+
+  /* ── HR table ── */
+  .hr-table { width: 100%; border-collapse: collapse; }
+  .hr-table tr + tr td { border-top: 1px solid #f0f4f8; }
+  .hr-table td { padding: 10px 4px; font-size: 13px; }
+  .hr-table td:first-child { color: var(--blue-dark); font-weight: 500; }
+  .hr-table td:last-child { font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 700; color: var(--purple); text-align: right; }
+  .hr-table td .td-sub { font-size: 10px; color: #8a9ab5; margin-top: 2px; }
+
+  /* ── ABC bars ── */
+  .abc-row { margin-bottom: 9px; }
+  .abc-meta { display: flex; justify-content: space-between; margin-bottom: 3px; font-size: 11px; }
+  .abc-meta .a-name { color: var(--grey); }
+  .abc-meta .a-val  { font-family: 'DM Mono', monospace; font-weight: 700; color: var(--purple); }
+
+  /* ── 5yr bars ── */
+  .yr-bars { display: flex; gap: 0; align-items: flex-end; height: 110px; margin-bottom: 10px; }
+  .yr-col  { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .yr-bar  { width: 70%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #3b82f6, var(--blue-dark)); transition: height .8s cubic-bezier(.22,1,.36,1); }
+  .yr-amt  { font-family: 'DM Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--blue-mid); text-align: center; }
+  .yr-lbl  { font-size: 10px; color: #8a9ab5; }
+
+  /* ── Note box ── */
+  .note { background: #f0f4ff; border-radius: 10px; padding: 11px 14px; border-left: 3px solid #93c5fd; font-size: 10px; color: var(--grey); line-height: 1.55; margin-top: 14px; }
+  .note strong { color: var(--blue-mid); }
+
+  /* ── Footer ── */
+  .footer { text-align: center; margin-top: 36px; font-size: 11px; color: #b0bdd0; line-height: 1.7; }
+  .footer a { color: var(--blue-mid); text-decoration: none; }
+
+  /* ── Info callout ── */
+  .info { background: #fef9e7; border-left: 3px solid var(--orange); border-radius: 10px; padding: 11px 14px; font-size: 11px; color: #78350f; line-height: 1.55; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Citation notice -->
+  <div class="citation-box">
+    <strong>Supplementary Tool S1</strong> — This interactive calculator accompanies the manuscript:
+    <em>"Administrative Accountability in Non-Profit Acute Care Hospitals: A Management Accounting Framework."</em>
+    All model parameters and benchmarks are illustrative; see manuscript Section 4 for full methodology.
+    <strong>Suggested citation:</strong> [Author(s)], ([Year]). Administrative Cost Impact Calculator [Software].
+    Available at: <span id="self-url">https://osf.io/[your-project-doi]</span>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">Supplementary Tool S1</div>
+    <h1 class="main-title">Administrative Cost<br><em>Impact Calculator</em></h1>
+    <p class="subtitle">Adjust hospital size and administrative staffing parameters to model cost inefficiency, savings potential, and benchmark comparisons in real time.</p>
+  </div>
+
+  <!-- Top grid: sliders + metrics -->
+  <div class="grid-2">
+
+    <!-- Sliders -->
+    <div class="card">
+      <div class="card-label" style="color: var(--blue-mid)">Hospital Parameters</div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <div><div class="slider-name">Licensed Beds</div><div class="slider-sub">Hospital capacity</div></div>
+          <div class="slider-val" id="val-beds" style="color: var(--blue-dark)">350 beds</div>
+        </div>
+        <div class="track-wrap">
+          <div class="track-bg"><div class="track-fill" id="fill-beds" style="background: var(--blue-mid)"></div></div>
+          <input type="range" id="beds" min="50" max="1000" step="10" value="350" style="--thumb-color: var(--blue-mid)">
+        </div>
+        <div class="track-bounds"><span>50</span><span>1,000</span></div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <div><div class="slider-name">Admin FTE %</div><div class="slider-sub">% of total workforce that is administrative</div></div>
+          <div class="slider-val" id="val-admin" style="color: var(--red)">30.0%</div>
+        </div>
+        <div class="track-wrap">
+          <div class="track-bg"><div class="track-fill" id="fill-admin" style="background: var(--red)"></div></div>
+          <input type="range" id="adminPct" min="10" max="50" step="0.5" value="30">
+        </div>
+        <div class="track-bounds"><span>10%</span><span>50%</span></div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <div><div class="slider-name">RN Turnover Rate</div><div class="slider-sub">Annual registered nurse turnover</div></div>
+          <div class="slider-val" id="val-turnover" style="color: var(--orange)">22.0%</div>
+        </div>
+        <div class="track-wrap">
+          <div class="track-bg"><div class="track-fill" id="fill-turnover" style="background: var(--orange)"></div></div>
+          <input type="range" id="turnover" min="8" max="40" step="0.5" value="22">
+        </div>
+        <div class="track-bounds"><span>8%</span><span>40%</span></div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <div><div class="slider-name">Target Admin FTE %</div><div class="slider-sub">Reform target (modelled reduction)</div></div>
+          <div class="slider-val" id="val-target" style="color: var(--green)">20.0%</div>
+        </div>
+        <div class="track-wrap">
+          <div class="track-bg"><div class="track-fill" id="fill-target" style="background: var(--green)"></div></div>
+          <input type="range" id="targetPct" min="10" max="50" step="0.5" value="20">
+        </div>
+        <div class="track-bounds"><span>10%</span><span>50%</span></div>
+      </div>
+
+      <div class="note"><strong>Model assumptions:</strong> $1.14M budget/bed · $72K avg admin salary · $85K avg clinical salary · 1.38× overhead multiplier · $52K cost per RN turnover incident · 14% best-practice turnover target. Based on published industry benchmarks.</div>
+    </div>
+
+    <!-- Metrics -->
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div class="card" style="flex:1">
+        <div class="card-label" style="color: var(--blue-mid)">Hospital Profile</div>
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <div class="tile-label">Total FTE</div>
+            <div class="tile-val" id="m-totalfte" style="color: var(--blue-dark)">2,200</div>
+            <div class="tile-sub" id="m-totalfte-sub">350 beds × 6.3</div>
+          </div>
+          <div class="metric-tile">
+            <div class="tile-label">Annual Budget</div>
+            <div class="tile-val" id="m-budget" style="color: var(--blue-dark)">$400.0M</div>
+            <div class="tile-sub">est. operating</div>
+          </div>
+          <div class="metric-tile accent-red">
+            <div class="tile-label">Admin FTE</div>
+            <div class="tile-val" id="m-adminfte" style="color: var(--red)">660</div>
+            <div class="tile-sub" id="m-adminfte-sub">30.0% of workforce</div>
+          </div>
+          <div class="metric-tile accent-green">
+            <div class="tile-label">Clinical FTE</div>
+            <div class="tile-val" id="m-clinfte" style="color: var(--green)">1,540</div>
+            <div class="tile-sub" id="m-clinfte-sub">70.0% of workforce</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div class="banner-label">Total Annual Savings Opportunity</div>
+        <div class="banner-val" id="m-total">$0.0M</div>
+        <div class="banner-sub">Admin FTE reduction + turnover optimisation combined</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('savings')">Savings Breakdown</button>
+    <button class="tab-btn" onclick="switchTab('benchmark')">Benchmarks</button>
+    <button class="tab-btn" onclick="switchTab('hr')">HR Detail</button>
+  </div>
+
+  <!-- Tab: Savings -->
+  <div class="tab-panel active" id="tab-savings">
+    <div class="grid-2">
+      <!-- Admin reduction -->
+      <div class="card">
+        <div class="card-label" style="color: var(--red)">Admin FTE Reduction</div>
+        <div class="fte-row">
+          <div class="fte-num">
+            <div class="fte-big" id="s-curfte" style="color: var(--red)">660</div>
+            <div class="fte-label">Current admin FTE</div>
+          </div>
+          <div class="arrow-sep">→</div>
+          <div class="fte-num">
+            <div class="fte-big" id="s-tgtfte" style="color: var(--green)">440</div>
+            <div class="fte-label">Target admin FTE</div>
+          </div>
+        </div>
+        <div class="saving-box red">
+          <div class="saving-row">
+            <div><div class="saving-label" style="color:var(--red)">FTE reduction</div>
+            <div class="saving-sub" id="s-fte-sub">30.0% → 20.0% of workforce</div></div>
+            <div class="saving-amt" id="s-fte-num" style="color:var(--red)">−220</div>
+          </div>
+          <div class="saving-row">
+            <div class="saving-label" style="color:var(--grey)">Annual cost saving</div>
+            <div class="saving-amt" id="s-fte-cost" style="color:var(--red)">$21.9M</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Turnover -->
+      <div class="card">
+        <div class="card-label" style="color: var(--orange)">Turnover Cost Optimisation</div>
+        <div class="bar-row" style="margin-bottom:14px">
+          <div class="bar-meta">
+            <span class="name" id="to-cur-lbl">Current rate (22.0%)</span>
+            <span class="pct" id="to-cur-cost" style="color:var(--orange)">$8.0M</span>
+          </div>
+          <div class="bar-track" style="height:10px">
+            <div class="bar-fill" id="to-cur-bar" style="background:var(--orange);width:55%"></div>
+          </div>
+        </div>
+        <div class="bar-row" style="margin-bottom:14px">
+          <div class="bar-meta">
+            <span class="name">Best practice (14.0%)</span>
+            <span class="pct" id="to-bp-cost" style="color:var(--green)">$5.1M</span>
+          </div>
+          <div class="bar-track" style="height:10px">
+            <div class="bar-fill" id="to-bp-bar" style="background:var(--green);width:35%"></div>
+          </div>
+        </div>
+        <div class="saving-box green">
+          <div class="saving-row">
+            <div><div class="saving-label" style="color:var(--green)">Avoidable turnover cost</div>
+            <div class="saving-sub" id="to-sub">154 RN FTEs × 8.0pp gap × $52K</div></div>
+            <div class="saving-amt" id="to-saving" style="color:var(--green)">$2.9M</div>
+          </div>
+        </div>
+        <div id="to-good" style="display:none;margin-top:10px;padding:10px;background:#f0fdf4;border-radius:10px;font-size:11px;color:var(--green);text-align:center">
+          ✓ Turnover rate already at or below best practice
+        </div>
+      </div>
+    </div>
+
+    <!-- 5yr projection -->
+    <div class="card" style="margin-top:0">
+      <div class="card-label" style="color:var(--blue-mid)">Cumulative 5-Year Savings Projection</div>
+      <div class="yr-bars" id="yr-bars"></div>
+      <div style="font-size:10px;color:#b0bdd0;text-align:center;line-height:1.5">
+        Assumes phased implementation: 30% realised Yr 1, 60% Yr 2, 80% Yr 3, 100% Yr 4–5.
+        Does not include AI implementation costs or change management investment.
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Benchmark -->
+  <div class="tab-panel" id="tab-benchmark">
+    <div class="card">
+      <div class="card-label" style="color:var(--blue-mid)">Admin Cost Benchmarks</div>
+      <p style="font-size:13px;color:var(--grey);margin-bottom:24px;line-height:1.55">
+        Your hospital's estimated administrative cost as a percentage of total operating budget, compared to international and cross-sector benchmarks.
+      </p>
+      <div id="bench-bars"></div>
+      <div class="badges">
+        <div class="badge-tile">
+          <div class="b-label">vs US avg (40%)</div>
+          <div class="b-val" id="bdg-us" style="color:var(--red)">—</div>
+          <div class="b-sub" id="bdg-us-sub">above benchmark</div>
+        </div>
+        <div class="badge-tile">
+          <div class="b-label">vs UK NHS (16%)</div>
+          <div class="b-val" id="bdg-uk" style="color:var(--orange)">—</div>
+          <div class="b-sub" id="bdg-uk-sub">above benchmark</div>
+        </div>
+        <div class="badge-tile">
+          <div class="b-label">vs Canada (12%)</div>
+          <div class="b-val" id="bdg-ca" style="color:var(--green)">—</div>
+          <div class="b-sub" id="bdg-ca-sub">above benchmark</div>
+        </div>
+      </div>
+      <div style="margin-top:18px;font-size:10px;color:#b0bdd0;line-height:1.55;border-top:1px solid #f0f4f8;padding-top:14px">
+        Sources: Himmelstein et al. (2020); CIHI Hospital Spending Report (2022); NHS England Annual Report (2022); NCCS Nonprofit Sector in Brief (2022). Admin cost % estimated from FTE share and salary assumptions; actual figures vary by institution.
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: HR -->
+  <div class="tab-panel" id="tab-hr">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label" style="color:var(--purple)">HR Department Profile</div>
+        <table class="hr-table" id="hr-table"></table>
+      </div>
+      <div class="card">
+        <div class="card-label" style="color:var(--purple)">ABC Cost Allocation (Illustrative)</div>
+        <div id="abc-bars"></div>
+        <div class="note" style="margin-top:14px">
+          <strong>Total HR budget:</strong> <span id="hr-budget-note">$4.8M</span> across <span id="hr-fte-note">28</span> FTE.
+          Activity proportions are illustrative allocations based on SHRM benchmark activity weights.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    This calculator is an illustrative model based on published industry benchmarks.<br>
+    All outputs are estimates for educational and research purposes only.<br>
+    See manuscript Section 4 for full assumptions, sources, and sensitivity analysis.
+  </div>
+</div>
+
+<script>
+// ── Helpers ──────────────────────────────────────────────────────
+const fmt  = (n, d=0)  => n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtM = (n) => {
+  const a = Math.abs(n);
+  if (a >= 1e6)  return '$' + fmt(n/1e6, 1) + 'M';
+  if (a >= 1e3)  return '$' + fmt(n/1e3, 0) + 'K';
+  return '$' + fmt(n);
+};
+const q = (id) => document.getElementById(id);
+const pct = (v, min, max) => ((v-min)/(max-min)*100).toFixed(2) + '%';
+
+// ── Constants ──────────────────────────────────────────────────
+const FTE_PER_BED     = 6.3;
+const BUDGET_PER_BED  = 1_142_857;
+const SALARY_ADMIN    = 72_000;
+const SALARY_CLIN     = 85_000;
+const OVERHEAD        = 1.38;
+const TURNOVER_COST   = 52_000;
+const BEST_TURNOVER   = 14;
+const HR_RATIO        = 0.0127;
+const HR_COST_PER_FTE = 171_000;
+
+const ABC_SHARES = [
+  ['Recruitment & Selection', 0.28],
+  ['Onboarding & Orientation', 0.10],
+  ['Payroll Administration', 0.13],
+  ['Employee Relations', 0.085],
+  ['Training & Development', 0.12],
+  ['Benefits Administration', 0.10],
+  ['Workforce Planning', 0.108],
+  ['Compliance & Reporting', 0.077],
+];
+
+const BENCHMARKS = [
+  {label:'Your hospital',      color:'#e05252', hi:true,  val:null},
+  {label:'US non-profit avg',  color:'#e05252', hi:false, val:40},
+  {label:'US for-profit avg',  color:'#f59e0b', hi:false, val:34},
+  {label:'Target (this model)',color:'#2563eb', hi:false, val:null},
+  {label:'UK NHS',             color:'#10b981', hi:false, val:16},
+  {label:'Canada public hosp.',color:'#10b981', hi:false, val:12},
+];
+
+// ── State ──────────────────────────────────────────────────────
+let state = { beds:350, adminPct:30, turnover:22, targetPct:20 };
+
+// ── Compute ────────────────────────────────────────────────────
+function compute(s) {
+  const totalFTE    = Math.round(s.beds * FTE_PER_BED);
+  const adminFTE    = Math.round(totalFTE * s.adminPct/100);
+  const clinFTE     = totalFTE - adminFTE;
+  const budget      = s.beds * BUDGET_PER_BED;
+  const adminCost   = adminFTE * SALARY_ADMIN * OVERHEAD;
+  const adminCostPct= adminCost / budget * 100;
+  const targetFTE   = Math.round(totalFTE * Math.min(s.targetPct, s.adminPct)/100);
+  const savedFTE    = adminFTE - targetFTE;
+  const savedCost   = savedFTE * SALARY_ADMIN * OVERHEAD;
+  const rnFTE       = Math.round(clinFTE * 0.35);
+  const turnCur     = Math.round(rnFTE * s.turnover/100 * TURNOVER_COST);
+  const turnBP      = Math.round(rnFTE * BEST_TURNOVER/100 * TURNOVER_COST);
+  const turnSaving  = Math.max(0, turnCur - turnBP);
+  const total       = savedCost + turnSaving;
+  const hrFTE       = Math.round(totalFTE * HR_RATIO);
+  const hrBudget    = hrFTE * HR_COST_PER_FTE;
+  const hiresPerYr  = Math.round(totalFTE * s.turnover/100);
+  const costPerHire = hrBudget > 0 && hiresPerYr > 0 ? Math.round(hrBudget * 0.28 / hiresPerYr) : 0;
+  return {
+    totalFTE, adminFTE, clinFTE, budget, adminCost, adminCostPct,
+    targetFTE, savedFTE, savedCost, rnFTE, turnCur, turnBP, turnSaving,
+    total, hrFTE, hrBudget, hiresPerYr, costPerHire,
+  };
+}
+
+// ── Render ─────────────────────────────────────────────────────
+function render() {
+  const s = state;
+  const c = compute(s);
+
+  // Sliders
+  q('val-beds').textContent = fmt(s.beds) + ' beds';
+  q('val-admin').textContent = s.adminPct.toFixed(1) + '%';
+  q('val-turnover').textContent = s.turnover.toFixed(1) + '%';
+  q('val-target').textContent = s.targetPct.toFixed(1) + '%';
+  q('fill-beds').style.width    = pct(s.beds, 50, 1000);
+  q('fill-admin').style.width   = pct(s.adminPct, 10, 50);
+  q('fill-turnover').style.width= pct(s.turnover, 8, 40);
+  q('fill-target').style.width  = pct(Math.min(s.targetPct, s.adminPct), 10, 50);
+
+  // Profile
+  q('m-totalfte').textContent     = fmt(c.totalFTE);
+  q('m-totalfte-sub').textContent = fmt(s.beds) + ' beds × 6.3';
+  q('m-budget').textContent       = fmtM(c.budget);
+  q('m-adminfte').textContent     = fmt(c.adminFTE);
+  q('m-adminfte-sub').textContent = s.adminPct.toFixed(1) + '% of workforce';
+  q('m-clinfte').textContent      = fmt(c.clinFTE);
+  q('m-clinfte-sub').textContent  = (100 - s.adminPct).toFixed(1) + '% of workforce';
+  q('m-total').textContent        = fmtM(c.total);
+
+  // Savings tab
+  q('s-curfte').textContent  = fmt(c.adminFTE);
+  q('s-tgtfte').textContent  = fmt(c.targetFTE);
+  q('s-fte-sub').textContent = s.adminPct.toFixed(1) + '% → ' + s.targetPct.toFixed(1) + '% of workforce';
+  q('s-fte-num').textContent = '−' + fmt(c.savedFTE);
+  q('s-fte-cost').textContent= fmtM(c.savedCost);
+  q('to-cur-lbl').textContent= 'Current rate (' + s.turnover.toFixed(1) + '%)';
+  q('to-cur-cost').textContent= fmtM(c.turnCur);
+  q('to-bp-cost').textContent = fmtM(c.turnBP);
+  q('to-cur-bar').style.width = pct(s.turnover, 0, 40);
+  q('to-bp-bar').style.width  = pct(BEST_TURNOVER, 0, 40);
+  q('to-sub').textContent     = fmt(c.rnFTE) + ' RN FTEs × ' + Math.max(0,s.turnover-BEST_TURNOVER).toFixed(1) + 'pp gap × $52K';
+  q('to-saving').textContent  = c.turnSaving > 0 ? fmtM(c.turnSaving) : '$0';
+  q('to-good').style.display  = s.turnover <= BEST_TURNOVER ? 'block' : 'none';
+
+  // 5yr bars
+  const yrs = [1,2,3,4,5];
+  const ramp= [0.3, 0.6, 0.8, 1.0, 1.0];
+  const cum = yrs.map((yr,i) => c.total * ramp[i] * yr * (yr<=2?.7:yr<=3?.85:1));
+  const maxCum = Math.max(...cum, 1);
+  q('yr-bars').innerHTML = yrs.map((yr,i) => {
+    const h = Math.max(18, (cum[i]/maxCum)*95);
+    return `<div class="yr-col">
+      <div class="yr-amt">${fmtM(cum[i])}</div>
+      <div class="yr-bar" style="height:${h}px"></div>
+      <div class="yr-lbl">Yr ${yr}</div>
+    </div>`;
+  }).join('');
+
+  // Benchmarks
+  const yourPct = Math.round(c.adminCostPct);
+  const tgtPct  = Math.round(s.targetPct * 0.95);
+  const benches = BENCHMARKS.map(b => ({...b, val: b.label==='Your hospital' ? yourPct : b.label.startsWith('Target') ? tgtPct : b.val}));
+  const maxB = Math.max(...benches.map(b=>b.val)) + 5;
+  q('bench-bars').innerHTML = benches.map(b => `
+    <div class="bar-row">
+      <div class="bar-meta">
+        <span class="name ${b.hi?'hi':''}">${b.hi ? 'Your hospital ('+b.val+'%)' : b.label}</span>
+        <span class="pct" style="color:${b.color}">${b.val}%</span>
+      </div>
+      <div class="bar-track" style="height:${b.hi?12:8}px">
+        <div class="bar-fill" style="background:${b.color};width:${(b.val/maxB*100).toFixed(1)}%;${b.hi?'box-shadow:0 0 8px '+b.color+'66':''};opacity:${b.hi?'1':'0.7'}"></div>
+      </div>
+    </div>`).join('');
+
+  const diff = (a,b) => { const d = yourPct - b; return {val:(d>=0?'+':'')+d+'pp', col: d>0?a:'var(--green)', sub: d>0?'above benchmark':'below benchmark'}; };
+  const du = diff('#e05252', 40), dk = diff('#f59e0b', 16), dc = diff('#10b981', 12);
+  q('bdg-us').textContent   = du.val; q('bdg-us').style.color = du.col; q('bdg-us-sub').textContent = du.sub;
+  q('bdg-uk').textContent   = dk.val; q('bdg-uk').style.color = dk.col; q('bdg-uk-sub').textContent = dk.sub;
+  q('bdg-ca').textContent   = dc.val; q('bdg-ca').style.color = dc.col; q('bdg-ca-sub').textContent = dc.sub;
+
+  // HR tab
+  const hrRows = [
+    ['HR FTE (est.)',        fmt(c.hrFTE),     '1.27 HR FTE per 100 employees'],
+    ['HR Dept Budget',       fmtM(c.hrBudget), '$171K loaded cost per HR FTE'],
+    ['HR Cost per Total FTE',`$${fmt(Math.round(c.hrBudget/c.totalFTE))}`, 'per employee managed / year'],
+    ['Hires Required / Year',fmt(c.hiresPerYr), `at ${s.turnover.toFixed(1)}% turnover rate`],
+    ['Cost per Hire (est.)', `$${fmt(c.costPerHire)}`, '28% of HR budget to recruitment'],
+    ['Payroll Transactions', fmt(c.totalFTE*26), '26 bi-weekly pay periods'],
+  ];
+  q('hr-table').innerHTML = hrRows.map(([l,v,s]) =>
+    `<tr><td><div>${l}</div><div class="td-sub">${s}</div></td><td>${v}</td></tr>`).join('');
+
+  q('abc-bars').innerHTML = ABC_SHARES.map(([name, share]) => {
+    const cost = c.hrBudget * share;
+    return `<div class="abc-row">
+      <div class="abc-meta"><span class="a-name">${name}</span><span class="a-val">${fmtM(cost)}</span></div>
+      <div class="bar-track" style="height:8px">
+        <div class="bar-fill" style="background:linear-gradient(90deg,#8b5cf6,#a78bfa);width:${(share*350).toFixed(0)}%;transition:width .7s cubic-bezier(.22,1,.36,1)"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  q('hr-budget-note').textContent = fmtM(c.hrBudget);
+  q('hr-fte-note').textContent    = fmt(c.hrFTE);
+}
+
+// ── Wire sliders ───────────────────────────────────────────────
+['beds','adminPct','turnover','targetPct'].forEach(id => {
+  const inputId = {beds:'beds', adminPct:'adminPct', turnover:'turnover', targetPct:'targetPct'}[id];
+  const el = q(inputId || id);
+  const key = id;
+  el.addEventListener('input', () => {
+    state[key] = Number(el.value);
+    // Keep target <= admin
+    if (key === 'adminPct' && state.targetPct > state.adminPct) {
+      state.targetPct = state.adminPct;
+      q('targetPct').value = state.targetPct;
+    }
+    if (key === 'targetPct' && state.targetPct > state.adminPct) {
+      state.targetPct = state.adminPct;
+      el.value = state.targetPct;
+    }
+    render();
+  });
+});
+
+// ── Tabs ────────────────────────────────────────────────────────
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  q('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── Init ────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
