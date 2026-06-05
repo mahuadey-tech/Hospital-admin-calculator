@@ -6,9 +6,9 @@
 <title>Administrative Cost Impact Calculator — Non-Profit Acute Care</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;700&family=Fraunces:ital,wght@0,700;1,300&display=swap');
-
+ 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
   :root {
     --blue-dark:  #1a2e4a;
     --blue-mid:   #2563eb;
@@ -21,7 +21,7 @@
     --grey-light: #f0f4f8;
     --white:      #ffffff;
   }
-
+ 
   body {
     font-family: 'DM Sans', system-ui, sans-serif;
     background: linear-gradient(145deg, #f0f5ff 0%, #fafcff 50%, #f5f0ff 100%);
@@ -29,9 +29,9 @@
     padding: 32px 20px 48px;
     color: var(--blue-dark);
   }
-
+ 
   .wrap { max-width: 940px; margin: 0 auto; }
-
+ 
   /* ── Header ── */
   .badge {
     display: inline-block;
@@ -47,20 +47,20 @@
   }
   .main-title em { font-style: italic; font-weight: 300; color: var(--blue-mid); }
   .subtitle { color: var(--grey); font-size: 14px; line-height: 1.65; max-width: 540px; margin: 0 auto 36px; }
-
+ 
   .header { text-align: center; margin-bottom: 40px; }
-
+ 
   /* ── Citation box ── */
   .citation-box {
     background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px;
     padding: 14px 18px; margin-bottom: 28px; font-size: 12px; color: #78350f; line-height: 1.6;
   }
   .citation-box strong { color: #92400e; }
-
+ 
   /* ── Grid ── */
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
   @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
-
+ 
   /* ── Card ── */
   .card {
     background: var(--white); border-radius: 20px; padding: 24px 26px;
@@ -71,7 +71,7 @@
     font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
     margin-bottom: 20px;
   }
-
+ 
   /* ── Sliders ── */
   .slider-group { margin-bottom: 26px; }
   .slider-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
@@ -101,7 +101,7 @@
   }
   .track-bounds { display: flex; justify-content: space-between; margin-top: 2px; }
   .track-bounds span { font-size: 9.5px; color: #b0bdd0; }
-
+ 
   /* ── Metric tiles ── */
   .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .metric-tile {
@@ -114,7 +114,7 @@
   .metric-tile .tile-label   { font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #8a9ab5; }
   .metric-tile .tile-val     { font-family: 'DM Mono', monospace; font-size: 24px; font-weight: 700; margin: 6px 0 4px; line-height: 1; }
   .metric-tile .tile-sub     { font-size: 10px; color: #8a9ab5; }
-
+ 
   /* ── Banner ── */
   .banner {
     background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
@@ -125,7 +125,7 @@
   .banner-label { font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
   .banner-val   { font-family: 'DM Mono', monospace; font-size: 42px; font-weight: 700; letter-spacing: -.02em; }
   .banner-sub   { font-size: 11px; opacity: .6; margin-top: 8px; }
-
+ 
   /* ── Tabs ── */
   .tabs { display: flex; gap: 4px; background: var(--white); border-radius: 99px; padding: 5px; width: fit-content; margin-bottom: 22px; box-shadow: 0 2px 12px rgba(26,46,74,.07); border: 1px solid #e8edf5; }
   .tab-btn {
@@ -136,10 +136,10 @@
   }
   .tab-btn.active { background: var(--blue-dark); color: var(--white); box-shadow: 0 2px 8px rgba(26,46,74,.18); }
   .tab-btn:not(.active):hover { background: #f0f4ff; color: var(--blue-dark); }
-
+ 
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
-
+ 
   /* ── Savings breakdown ── */
   .saving-box {
     border-radius: 14px; padding: 16px 18px; border-left: 3px solid transparent;
@@ -152,14 +152,14 @@
   .saving-label { font-size: 12px; font-weight: 600; }
   .saving-sub   { font-size: 10px; color: #8a9ab5; margin-top: 2px; }
   .saving-amt   { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700; }
-
+ 
   /* ── FTE arrow ── */
   .fte-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
   .fte-num { text-align: center; }
   .fte-big { font-family: 'Fraunces', serif; font-size: 42px; font-weight: 700; line-height: 1; }
   .fte-label { font-size: 11px; color: #8a9ab5; margin-top: 4px; }
   .arrow-sep { font-size: 28px; color: #e8edf5; }
-
+ 
   /* ── Bar row ── */
   .bar-row { margin-bottom: 12px; }
   .bar-meta { display: flex; justify-content: space-between; margin-bottom: 4px; }
@@ -168,14 +168,14 @@
   .bar-meta .pct   { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 700; }
   .bar-track { background: #e8edf5; border-radius: 99px; overflow: hidden; }
   .bar-fill  { height: 100%; border-radius: 99px; transition: width .9s cubic-bezier(.22,1,.36,1); }
-
+ 
   /* ── Comparison badges ── */
   .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
   .badge-tile { background: #f7f9fc; border-radius: 14px; padding: 14px 10px; text-align: center; border: 1px solid #e4eaf4; }
   .badge-tile .b-label { font-size: 9px; color: #8a9ab5; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
   .badge-tile .b-val   { font-family: 'DM Mono', monospace; font-size: 22px; font-weight: 700; }
   .badge-tile .b-sub   { font-size: 9.5px; color: #8a9ab5; margin-top: 4px; }
-
+ 
   /* ── HR table ── */
   .hr-table { width: 100%; border-collapse: collapse; }
   .hr-table tr + tr td { border-top: 1px solid #f0f4f8; }
@@ -183,35 +183,35 @@
   .hr-table td:first-child { color: var(--blue-dark); font-weight: 500; }
   .hr-table td:last-child { font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 700; color: var(--purple); text-align: right; }
   .hr-table td .td-sub { font-size: 10px; color: #8a9ab5; margin-top: 2px; }
-
+ 
   /* ── ABC bars ── */
   .abc-row { margin-bottom: 9px; }
   .abc-meta { display: flex; justify-content: space-between; margin-bottom: 3px; font-size: 11px; }
   .abc-meta .a-name { color: var(--grey); }
   .abc-meta .a-val  { font-family: 'DM Mono', monospace; font-weight: 700; color: var(--purple); }
-
+ 
   /* ── 5yr bars ── */
   .yr-bars { display: flex; gap: 0; align-items: flex-end; height: 110px; margin-bottom: 10px; }
   .yr-col  { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .yr-bar  { width: 70%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #3b82f6, var(--blue-dark)); transition: height .8s cubic-bezier(.22,1,.36,1); }
   .yr-amt  { font-family: 'DM Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--blue-mid); text-align: center; }
   .yr-lbl  { font-size: 10px; color: #8a9ab5; }
-
+ 
   /* ── Note box ── */
   .note { background: #f0f4ff; border-radius: 10px; padding: 11px 14px; border-left: 3px solid #93c5fd; font-size: 10px; color: var(--grey); line-height: 1.55; margin-top: 14px; }
   .note strong { color: var(--blue-mid); }
-
+ 
   /* ── Footer ── */
   .footer { text-align: center; margin-top: 36px; font-size: 11px; color: #b0bdd0; line-height: 1.7; }
   .footer a { color: var(--blue-mid); text-decoration: none; }
-
+ 
   /* ── Info callout ── */
   .info { background: #fef9e7; border-left: 3px solid var(--orange); border-radius: 10px; padding: 11px 14px; font-size: 11px; color: #78350f; line-height: 1.55; margin-bottom: 16px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-
+ 
   <!-- Citation notice -->
   <div class="citation-box">
     <strong>Supplementary Tool S1</strong> — This interactive calculator accompanies the manuscript:
@@ -220,21 +220,21 @@
     <strong>Suggested citation:</strong> [Author(s)], ([Year]). Administrative Cost Impact Calculator [Software].
     Available at: <span id="self-url">https://osf.io/[your-project-doi]</span>
   </div>
-
+ 
   <!-- Header -->
   <div class="header">
     <div class="badge">Supplementary Tool S1</div>
     <h1 class="main-title">Administrative Cost<br><em>Impact Calculator</em></h1>
     <p class="subtitle">Adjust hospital size and administrative staffing parameters to model cost inefficiency, savings potential, and benchmark comparisons in real time.</p>
   </div>
-
+ 
   <!-- Top grid: sliders + metrics -->
   <div class="grid-2">
-
+ 
     <!-- Sliders -->
     <div class="card">
       <div class="card-label" style="color: var(--blue-mid)">Hospital Parameters</div>
-
+ 
       <div class="slider-group">
         <div class="slider-header">
           <div><div class="slider-name">Licensed Beds</div><div class="slider-sub">Hospital capacity</div></div>
@@ -246,7 +246,7 @@
         </div>
         <div class="track-bounds"><span>50</span><span>1,000</span></div>
       </div>
-
+ 
       <div class="slider-group">
         <div class="slider-header">
           <div><div class="slider-name">Admin FTE %</div><div class="slider-sub">% of total workforce that is administrative</div></div>
@@ -258,7 +258,7 @@
         </div>
         <div class="track-bounds"><span>10%</span><span>50%</span></div>
       </div>
-
+ 
       <div class="slider-group">
         <div class="slider-header">
           <div><div class="slider-name">RN Turnover Rate</div><div class="slider-sub">Annual registered nurse turnover</div></div>
@@ -270,7 +270,7 @@
         </div>
         <div class="track-bounds"><span>8%</span><span>40%</span></div>
       </div>
-
+ 
       <div class="slider-group">
         <div class="slider-header">
           <div><div class="slider-name">Target Admin FTE %</div><div class="slider-sub">Reform target (modelled reduction)</div></div>
@@ -282,10 +282,10 @@
         </div>
         <div class="track-bounds"><span>10%</span><span>50%</span></div>
       </div>
-
+ 
       <div class="note"><strong>Model assumptions:</strong> $1.14M budget/bed · $72K avg admin salary · $85K avg clinical salary · 1.38× overhead multiplier · $52K cost per RN turnover incident · 14% best-practice turnover target. Based on published industry benchmarks.</div>
     </div>
-
+ 
     <!-- Metrics -->
     <div style="display:flex; flex-direction:column; gap:16px;">
       <div class="card" style="flex:1">
@@ -313,7 +313,7 @@
           </div>
         </div>
       </div>
-
+ 
       <div class="banner">
         <div class="banner-label">Total Annual Savings Opportunity</div>
         <div class="banner-val" id="m-total">$0.0M</div>
@@ -321,14 +321,14 @@
       </div>
     </div>
   </div>
-
+ 
   <!-- Tabs -->
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('savings')">Savings Breakdown</button>
     <button class="tab-btn" onclick="switchTab('benchmark')">Benchmarks</button>
     <button class="tab-btn" onclick="switchTab('hr')">HR Detail</button>
   </div>
-
+ 
   <!-- Tab: Savings -->
   <div class="tab-panel active" id="tab-savings">
     <div class="grid-2">
@@ -358,7 +358,7 @@
           </div>
         </div>
       </div>
-
+ 
       <!-- Turnover -->
       <div class="card">
         <div class="card-label" style="color: var(--orange)">Turnover Cost Optimisation</div>
@@ -392,7 +392,7 @@
         </div>
       </div>
     </div>
-
+ 
     <!-- 5yr projection -->
     <div class="card" style="margin-top:0">
       <div class="card-label" style="color:var(--blue-mid)">Cumulative 5-Year Savings Projection</div>
@@ -403,38 +403,41 @@
       </div>
     </div>
   </div>
-
+ 
   <!-- Tab: Benchmark -->
   <div class="tab-panel" id="tab-benchmark">
     <div class="card">
       <div class="card-label" style="color:var(--blue-mid)">Admin Cost Benchmarks</div>
-      <p style="font-size:13px;color:var(--grey);margin-bottom:24px;line-height:1.55">
-        Your hospital's estimated administrative cost as a percentage of total operating budget, compared to international and cross-sector benchmarks.
+      <p style="font-size:13px;color:var(--grey);margin-bottom:14px;line-height:1.55">
+        Administrative cost can be measured two ways &mdash; toggle between the narrow cost-center definition (our CMS data) and the broad definition used in the literature.
       </p>
+      <div id="measure-toggle" style="display:flex;gap:0;margin-bottom:10px;background:#eef2f9;border-radius:12px;padding:4px;border:1px solid #e4eaf4;max-width:520px">
+        <button data-mode="narrow" class="mtoggle" style="flex:1;padding:9px 12px;border:none;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;font-family:inherit">Narrow: A&amp;G cost center</button>
+        <button data-mode="broad" class="mtoggle" style="flex:1;padding:9px 12px;border:none;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;font-family:inherit">Broad: total admin (literature)</button>
+      </div>
+      <p id="bench-intro" style="font-size:11px;color:#8a9ab5;margin-bottom:22px;line-height:1.5;font-style:italic"></p>
       <div id="bench-bars"></div>
       <div class="badges">
         <div class="badge-tile">
-          <div class="b-label">vs US avg (40%)</div>
+          <div class="b-label" id="bdg-us-label">&mdash;</div>
           <div class="b-val" id="bdg-us" style="color:var(--red)">—</div>
           <div class="b-sub" id="bdg-us-sub">above benchmark</div>
         </div>
         <div class="badge-tile">
-          <div class="b-label">vs UK NHS (16%)</div>
+          <div class="b-label" id="bdg-uk-label">&mdash;</div>
           <div class="b-val" id="bdg-uk" style="color:var(--orange)">—</div>
           <div class="b-sub" id="bdg-uk-sub">above benchmark</div>
         </div>
         <div class="badge-tile">
-          <div class="b-label">vs Canada (12%)</div>
+          <div class="b-label" id="bdg-ca-label">&mdash;</div>
           <div class="b-val" id="bdg-ca" style="color:var(--green)">—</div>
           <div class="b-sub" id="bdg-ca-sub">above benchmark</div>
         </div>
       </div>
-      <div style="margin-top:18px;font-size:10px;color:#b0bdd0;line-height:1.55;border-top:1px solid #f0f4f8;padding-top:14px">
-        Sources: Himmelstein et al. (2020); CIHI Hospital Spending Report (2022); NHS England Annual Report (2022); NCCS Nonprofit Sector in Brief (2022). Admin cost % estimated from FTE share and salary assumptions; actual figures vary by institution.
-      </div>
+      <div id="bench-note" style="margin-top:18px;font-size:10px;color:#b0bdd0;line-height:1.55;border-top:1px solid #f0f4f8;padding-top:14px"></div>
     </div>
   </div>
-
+ 
   <!-- Tab: HR -->
   <div class="tab-panel" id="tab-hr">
     <div class="grid-2">
@@ -452,14 +455,14 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="footer">
     This calculator is an illustrative model based on published industry benchmarks.<br>
     All outputs are estimates for educational and research purposes only.<br>
     See manuscript Section 4 for full assumptions, sources, and sensitivity analysis.
   </div>
 </div>
-
+ 
 <script>
 // ── Helpers ──────────────────────────────────────────────────────
 const fmt  = (n, d=0)  => n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -471,7 +474,7 @@ const fmtM = (n) => {
 };
 const q = (id) => document.getElementById(id);
 const pct = (v, min, max) => ((v-min)/(max-min)*100).toFixed(2) + '%';
-
+ 
 // ── Constants ──────────────────────────────────────────────────
 const FTE_PER_BED     = 6.3;
 const BUDGET_PER_BED  = 1_142_857;
@@ -482,7 +485,7 @@ const TURNOVER_COST   = 52_000;
 const BEST_TURNOVER   = 14;
 const HR_RATIO        = 0.0127;
 const HR_COST_PER_FTE = 171_000;
-
+ 
 const ABC_SHARES = [
   ['Recruitment & Selection', 0.28],
   ['Onboarding & Orientation', 0.10],
@@ -493,19 +496,44 @@ const ABC_SHARES = [
   ['Workforce Planning', 0.108],
   ['Compliance & Reporting', 0.077],
 ];
-
-const BENCHMARKS = [
-  {label:'Your hospital',      color:'#e05252', hi:true,  val:null},
-  {label:'US non-profit avg',  color:'#e05252', hi:false, val:40},
-  {label:'US for-profit avg',  color:'#f59e0b', hi:false, val:34},
-  {label:'Target (this model)',color:'#2563eb', hi:false, val:null},
-  {label:'UK NHS',             color:'#10b981', hi:false, val:16},
-  {label:'Canada public hosp.',color:'#10b981', hi:false, val:12},
-];
-
+ 
+// Benchmark sets keyed to measurement definition.
+// NARROW = formally designated Administrative & General (A&G) cost center,
+//   author's analysis of CMS HCRIS Worksheet A, FY2023 (medians, n=2,142 non-profit).
+// BROAD  = total administrative cost incl. billing/insurance/embedded admin (literature).
+const BENCHMARK_SETS = {
+  narrow: [
+    {label:'Your hospital',                color:'#e05252', hi:true,  val:null},
+    {label:'US non-profit median',         color:'#e05252', hi:false, val:18},
+    {label:'US for-profit median',         color:'#f59e0b', hi:false, val:20},
+    {label:'US government median',         color:'#2563eb', hi:false, val:15},
+    {label:'Non-profit leanest decile',    color:'#10b981', hi:false, val:12},
+  ],
+  broad: [
+    {label:'Your hospital',          color:'#e05252', hi:true,  val:null},
+    {label:'US non-profit (lit.)',   color:'#e05252', hi:false, val:40},
+    {label:'US for-profit (lit.)',   color:'#f59e0b', hi:false, val:34},
+    {label:'UK NHS',                 color:'#10b981', hi:false, val:16},
+    {label:'Canada public hosp.',    color:'#10b981', hi:false, val:12},
+  ],
+};
+// Delta-tile config per mode: [elementSuffix, label, benchmarkValue, color]
+const DELTA_SETS = {
+  narrow: [['us','vs NP median (18%)',18,'#e05252'],['uk','vs Govt median (15%)',15,'#f59e0b'],['ca','vs leanest (12%)',12,'#10b981']],
+  broad:  [['us','vs US broad (40%)',40,'#e05252'],['uk','vs UK NHS (16%)',16,'#f59e0b'],['ca','vs Canada (12%)',12,'#10b981']],
+};
+const BENCH_NOTE = {
+  narrow: "Source: Author's analysis of CMS HCRIS Hospital 2010 Cost Report, Worksheet A (Administrative &amp; General cost center), FY2021\u2013FY2023 (n = 2,142 non-profit hospitals, FY2023). Your hospital's % is estimated from FTE share and salary assumptions; actual figures vary by institution.",
+  broad: "Sources: Himmelstein et al. (2020); CIHI Hospital Spending Report (2022); NHS England Annual Report (2022); NCCS Nonprofit Sector in Brief (2022). Broad-definition administrative cost; actual figures vary by institution.",
+};
+const BENCH_INTRO = {
+  narrow: "Showing the formally designated Administrative &amp; General (A&amp;G) cost center from CMS HCRIS Worksheet A (FY2023): US non-profit median 18%, ranging 12% (leanest decile) to 25% (least lean) \u2014 a 2.0\u00d7 gap among comparable hospitals. A conservative, replicable measure.",
+  broad: "Showing total administrative cost on the broad definition used in the published literature, which adds billing, insurance-related, and clinically embedded administration \u2014 producing the higher 25\u201349% range, more comparable to international figures.",
+};
+ 
 // ── State ──────────────────────────────────────────────────────
-let state = { beds:350, adminPct:30, turnover:22, targetPct:20 };
-
+let state = { beds:350, adminPct:30, turnover:22, targetPct:20, measureMode:'narrow' };
+ 
 // ── Compute ────────────────────────────────────────────────────
 function compute(s) {
   const totalFTE    = Math.round(s.beds * FTE_PER_BED);
@@ -532,12 +560,12 @@ function compute(s) {
     total, hrFTE, hrBudget, hiresPerYr, costPerHire,
   };
 }
-
+ 
 // ── Render ─────────────────────────────────────────────────────
 function render() {
   const s = state;
   const c = compute(s);
-
+ 
   // Sliders
   q('val-beds').textContent = fmt(s.beds) + ' beds';
   q('val-admin').textContent = s.adminPct.toFixed(1) + '%';
@@ -547,7 +575,7 @@ function render() {
   q('fill-admin').style.width   = pct(s.adminPct, 10, 50);
   q('fill-turnover').style.width= pct(s.turnover, 8, 40);
   q('fill-target').style.width  = pct(Math.min(s.targetPct, s.adminPct), 10, 50);
-
+ 
   // Profile
   q('m-totalfte').textContent     = fmt(c.totalFTE);
   q('m-totalfte-sub').textContent = fmt(s.beds) + ' beds × 6.3';
@@ -557,7 +585,7 @@ function render() {
   q('m-clinfte').textContent      = fmt(c.clinFTE);
   q('m-clinfte-sub').textContent  = (100 - s.adminPct).toFixed(1) + '% of workforce';
   q('m-total').textContent        = fmtM(c.total);
-
+ 
   // Savings tab
   q('s-curfte').textContent  = fmt(c.adminFTE);
   q('s-tgtfte').textContent  = fmt(c.targetFTE);
@@ -572,7 +600,7 @@ function render() {
   q('to-sub').textContent     = fmt(c.rnFTE) + ' RN FTEs × ' + Math.max(0,s.turnover-BEST_TURNOVER).toFixed(1) + 'pp gap × $52K';
   q('to-saving').textContent  = c.turnSaving > 0 ? fmtM(c.turnSaving) : '$0';
   q('to-good').style.display  = s.turnover <= BEST_TURNOVER ? 'block' : 'none';
-
+ 
   // 5yr bars
   const yrs = [1,2,3,4,5];
   const ramp= [0.3, 0.6, 0.8, 1.0, 1.0];
@@ -586,11 +614,11 @@ function render() {
       <div class="yr-lbl">Yr ${yr}</div>
     </div>`;
   }).join('');
-
+ 
   // Benchmarks
   const yourPct = Math.round(c.adminCostPct);
-  const tgtPct  = Math.round(s.targetPct * 0.95);
-  const benches = BENCHMARKS.map(b => ({...b, val: b.label==='Your hospital' ? yourPct : b.label.startsWith('Target') ? tgtPct : b.val}));
+  const activeBenches = BENCHMARK_SETS[s.measureMode];
+  const benches = activeBenches.map(b => ({...b, val: b.label==='Your hospital' ? yourPct : b.val}));
   const maxB = Math.max(...benches.map(b=>b.val)) + 5;
   q('bench-bars').innerHTML = benches.map(b => `
     <div class="bar-row">
@@ -602,13 +630,27 @@ function render() {
         <div class="bar-fill" style="background:${b.color};width:${(b.val/maxB*100).toFixed(1)}%;${b.hi?'box-shadow:0 0 8px '+b.color+'66':''};opacity:${b.hi?'1':'0.7'}"></div>
       </div>
     </div>`).join('');
-
+ 
+  // Intro + source note + toggle button styling per mode
+  q('bench-intro').innerHTML = BENCH_INTRO[s.measureMode];
+  q('bench-note').innerHTML = BENCH_NOTE[s.measureMode];
+  document.querySelectorAll('.mtoggle').forEach(btn => {
+    const on = btn.dataset.mode === s.measureMode;
+    btn.style.background = on ? '#1a2e4a' : 'transparent';
+    btn.style.color = on ? '#ffffff' : '#64748b';
+  });
+ 
+  // Dynamic delta tiles
   const diff = (a,b) => { const d = yourPct - b; return {val:(d>=0?'+':'')+d+'pp', col: d>0?a:'var(--green)', sub: d>0?'above benchmark':'below benchmark'}; };
-  const du = diff('#e05252', 40), dk = diff('#f59e0b', 16), dc = diff('#10b981', 12);
-  q('bdg-us').textContent   = du.val; q('bdg-us').style.color = du.col; q('bdg-us-sub').textContent = du.sub;
-  q('bdg-uk').textContent   = dk.val; q('bdg-uk').style.color = dk.col; q('bdg-uk-sub').textContent = dk.sub;
-  q('bdg-ca').textContent   = dc.val; q('bdg-ca').style.color = dc.col; q('bdg-ca-sub').textContent = dc.sub;
-
+  const dset = DELTA_SETS[s.measureMode];
+  dset.forEach(([suffix,label,bval,color]) => {
+    const d = diff(color, bval);
+    q('bdg-'+suffix+'-label').innerHTML = label;
+    q('bdg-'+suffix).textContent = d.val;
+    q('bdg-'+suffix).style.color = d.col;
+    q('bdg-'+suffix+'-sub').textContent = d.sub;
+  });
+ 
   // HR tab
   const hrRows = [
     ['HR FTE (est.)',        fmt(c.hrFTE),     '1.27 HR FTE per 100 employees'],
@@ -620,7 +662,7 @@ function render() {
   ];
   q('hr-table').innerHTML = hrRows.map(([l,v,s]) =>
     `<tr><td><div>${l}</div><div class="td-sub">${s}</div></td><td>${v}</td></tr>`).join('');
-
+ 
   q('abc-bars').innerHTML = ABC_SHARES.map(([name, share]) => {
     const cost = c.hrBudget * share;
     return `<div class="abc-row">
@@ -630,11 +672,11 @@ function render() {
       </div>
     </div>`;
   }).join('');
-
+ 
   q('hr-budget-note').textContent = fmtM(c.hrBudget);
   q('hr-fte-note').textContent    = fmt(c.hrFTE);
 }
-
+ 
 // ── Wire sliders ───────────────────────────────────────────────
 ['beds','adminPct','turnover','targetPct'].forEach(id => {
   const inputId = {beds:'beds', adminPct:'adminPct', turnover:'turnover', targetPct:'targetPct'}[id];
@@ -654,7 +696,7 @@ function render() {
     render();
   });
 });
-
+ 
 // ── Tabs ────────────────────────────────────────────────────────
 function switchTab(id) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -662,9 +704,18 @@ function switchTab(id) {
   q('tab-' + id).classList.add('active');
   event.target.classList.add('active');
 }
-
+ 
+// ── Wire measure-mode toggle ───────────────────────────────────
+document.querySelectorAll('.mtoggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.measureMode = btn.dataset.mode;
+    render();
+  });
+});
+ 
 // ── Init ────────────────────────────────────────────────────────
 render();
 </script>
 </body>
 </html>
+ 
